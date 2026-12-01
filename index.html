@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Andrea Maniero, grafico 3D. Contatti e competenze.">
+<meta name="description" content="Andrea Maniero, Design Technologist. Contatti e competenze.">
 <title>sito CV Andrea Maniero</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -163,6 +163,27 @@ nav a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 summary::after{transition:transform .4s cubic-bezier(.2,.7,.2,1)}
 details:not([open]) summary:hover::after,details:not([open]) summary:focus-visible::after{transform:rotate(90deg)}
 @media (prefers-reduced-motion:reduce){#grid i,summary::after{transition:none}}
+.bio{padding:20px 22px;border:2px solid var(--ink);border-radius:18px;background:var(--paper);max-width:calc(46ch + 48px)}
+.sub li.go{padding:0}
+.go a{display:block;padding:4px 10px;color:inherit;text-decoration:none}
+.go a::after{content:"\2192";margin-left:8px;opacity:.6}
+.go:hover,.go:focus-within{background:var(--ink);color:var(--paper)}
+.go a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.page{grid-area:story}
+.page[hidden]{display:none}
+.wrap.is-page .logo,.wrap.is-page .name,.wrap.is-page .comp{display:none}
+.wrap.is-page{grid-template-areas:"switch" "story" "contacts"}
+.page h2{padding:0;background:none;color:inherit;border:0;font-size:clamp(34px,8vw,64px);font-weight:700;line-height:1;letter-spacing:-.02em}
+.page .blocks{grid-template-columns:1fr}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:18px 22px 0}
+.shots i{aspect-ratio:4/3;border:1px dashed var(--ink);opacity:.5}
+.desc{margin:14px 22px 0;font-size:15px;line-height:1.5}
+.desc:last-child{margin-bottom:22px}
+.cap{margin:16px 22px 0;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+@media (min-width:820px){.wrap.is-page{grid-template-areas:"switch switch" "story story" "contacts contacts"}}
+#lg{gap:6px}
+#lg [data-l]{opacity:.45}
+#lg[data-lang="it"] [data-l="it"],#lg[data-lang="en"] [data-l="en"]{opacity:1;font-weight:700}
 </style>
 <noscript><style>#loader,.switch{display:none}</style></noscript>
 </head>
@@ -177,6 +198,7 @@ details:not([open]) summary:hover::after,details:not([open]) summary:focus-visib
 <div id="grid" aria-hidden="true"></div>
 <main class="wrap" id="page">
   <div class="tools">
+  <button class="switch" id="lg" type="button" data-lang="it" aria-label="Lingua / Language"><span data-l="it">IT</span><span>/</span><span data-l="en">EN</span></button>
   <button class="switch tool-story" id="st-btn" type="button" aria-expanded="false" aria-controls="story">
     <svg viewBox="0 0 28 20" aria-hidden="true"><path d="M4 4v12" stroke="currentColor" stroke-width="1.5" fill="none"/><circle cx="4" cy="4" r="2" fill="currentColor"/><circle cx="4" cy="10" r="2" fill="currentColor"/><circle cx="4" cy="16" r="2" fill="currentColor"/><path d="M10 4h16M10 10h11M10 16h16" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
     <span>La mia Storia</span>
@@ -192,8 +214,8 @@ details:not([open]) summary:hover::after,details:not([open]) summary:focus-visib
 
   <section class="name">
     <h1>Andrea<br>Maniero</h1>
-    <p class="role">Grafico 3D</p>
-    <p class="bio">Lavoro con la grafica 3D, dalla modellazione al rendering fino all’animazione. Uso la stampa 3D per trasformare le idee in prototipi reali. Vengo dalla video production e mi piace trovare soluzioni pratiche, anche con il fai da te.</p>
+    <p class="role">Design Technologist</p>
+    <p class="bio">Porto con me anni di esperienza come grafico 3D. Ora il digitale inizia a starmi stretto: voglio portare i miei lavori anche nel mondo reale, trasformando le idee in prototipi concreti. Mi piace trovare soluzioni pratiche.</p>
   </section>
 
   <section class="comp" aria-labelledby="competenze">
@@ -201,27 +223,25 @@ details:not([open]) summary:hover::after,details:not([open]) summary:focus-visib
     <details>
       <summary>Grafica e modellazione 3D</summary>
       <ul class="sub">
-        <li>Modellazione 3D</li>
-        <li>Rendering</li>
-        <li>Animazione</li>
-        <li>VFX</li>
+        <li class="go"><a href="#grafica-3d" data-item="s-modellazione">Modellazione 3D</a></li>
+        <li class="go"><a href="#grafica-3d" data-item="s-rendering">Rendering</a></li>
+        <li class="go"><a href="#grafica-3d" data-item="s-animazione">Animazione</a></li>
+        <li class="go"><a href="#grafica-3d" data-item="s-vfx">VFX</a></li>
       </ul>
     </details>
     <details>
-      <summary>Stampa 3D</summary>
+      <summary>Progettazione</summary>
       <ul class="sub">
-        <li>FDM</li>
-        <li>Resina</li>
-        <li>CAD</li>
+        <li class="go"><a href="#progettazione" data-item="s-sketching">Sketching / Prototipazione</a></li>
+        <li class="go"><a href="#progettazione" data-item="s-fdm-sla">FDM / SLA</a></li>
       </ul>
     </details>
     <details>
       <summary>Video Production</summary>
       <ul class="sub">
-        <li>Post-produzione</li>
-        <li>Attrezzature video</li>
-        <li>Luci e DMX</li>
-        <li>Tracking e motion control</li>
+        <li class="go"><a href="#video-production" data-item="s-post-produzione">Post-produzione</a></li>
+        <li class="go"><a href="#video-production" data-item="s-set">Esperienza sul set</a></li>
+        <li class="go"><a href="#video-production" data-item="s-lighting">Lighting &amp; Visual Control</a></li>
       </ul>
     </details>
   </section>
@@ -274,6 +294,33 @@ details:not([open]) summary:hover::after,details:not([open]) summary:focus-visib
           </ul>
         </details>
       </section>
+    </div>
+  </section>
+
+  <section class="page" id="p-grafica-3d" hidden aria-labelledby="t-grafica-3d">
+    <h2 id="t-grafica-3d">Grafica e modellazione 3D</h2>
+    <div class="blocks">
+      <section class="blk" id="s-modellazione"><h3>Modellazione 3D</h3><div class="shots" aria-hidden="true"><i></i><i></i><i></i></div><p class="desc">Foto e descrizione in arrivo.</p><p class="cap">Strumenti</p><ul class="sub"><li>Blender</li><li>Plasticity</li></ul></section>
+      <section class="blk" id="s-rendering"><h3>Rendering</h3><div class="shots" aria-hidden="true"><i></i><i></i><i></i></div><p class="desc">Foto e descrizione in arrivo.</p><p class="cap">Strumenti</p><ul class="sub"><li>Blender</li><li>Unreal Engine 5</li></ul></section>
+      <section class="blk" id="s-animazione"><h3>Animazione</h3><div class="shots" aria-hidden="true"><i></i><i></i><i></i></div><p class="desc">Foto e descrizione in arrivo.</p></section>
+      <section class="blk" id="s-vfx"><h3>VFX</h3><div class="shots" aria-hidden="true"><i></i><i></i><i></i></div><p class="desc">Foto e descrizione in arrivo.</p><p class="cap">Strumenti</p><ul class="sub"><li>DaVinci Resolve / Fusion</li><li>After Effects</li></ul></section>
+    </div>
+  </section>
+
+  <section class="page" id="p-progettazione" hidden aria-labelledby="t-progettazione">
+    <h2 id="t-progettazione">Progettazione</h2>
+    <div class="blocks">
+      <section class="blk" id="s-sketching"><h3>Sketching / Prototipazione</h3><div class="shots" aria-hidden="true"><i></i><i></i><i></i></div><p class="desc">Foto e descrizione in arrivo.</p></section>
+      <section class="blk" id="s-fdm-sla"><h3>FDM / SLA</h3><div class="shots" aria-hidden="true"><i></i><i></i><i></i></div><p class="desc">Foto e descrizione in arrivo.</p></section>
+    </div>
+  </section>
+
+  <section class="page" id="p-video-production" hidden aria-labelledby="t-video-production">
+    <h2 id="t-video-production">Video Production</h2>
+    <div class="blocks">
+      <section class="blk" id="s-post-produzione"><h3>Post-produzione</h3><div class="shots" aria-hidden="true"><i></i><i></i><i></i></div><p class="desc">Foto e descrizione in arrivo.</p><p class="cap">Strumenti</p><ul class="sub"><li>DaVinci Resolve / Fusion</li><li>After Effects</li></ul></section>
+      <section class="blk" id="s-set"><h3>Esperienza sul set</h3><div class="shots" aria-hidden="true"><i></i><i></i><i></i></div><p class="desc">Foto e descrizione in arrivo.</p></section>
+      <section class="blk" id="s-lighting"><h3>Lighting &amp; Visual Control</h3><div class="shots" aria-hidden="true"><i></i><i></i><i></i></div><p class="desc">Foto e descrizione in arrivo.</p><p class="cap">Strumenti</p><ul class="sub"><li>FreeD / LiveLink</li><li>Unreal Engine</li></ul></section>
     </div>
   </section>
 
@@ -343,19 +390,28 @@ details:not([open]) summary:hover::after,details:not([open]) summary:focus-visib
   var w=document.getElementById('page'),b=document.getElementById('st-btn');
   if(!w||!b)return;
   var lab=b.querySelector('span');
-  function set(on){
-    w.classList.toggle('is-story',on);
-    b.setAttribute('aria-expanded',on?'true':'false');
-    lab.textContent=on?'← Home':'La mia Storia';
+  var pending=null,pages=document.querySelectorAll('.page');
+  function view(){
+    var h=location.hash.slice(1),pg=null,i;
+    for(i=0;i<pages.length;i++){var on=pages[i].id==='p-'+h;pages[i].hidden=!on;if(on)pg=pages[i];}
+    var st=h==='storia',back=st||!!pg;
+    w.classList.toggle('is-story',st);
+    w.classList.toggle('is-page',!!pg);
+    b.setAttribute('aria-expanded',back?'true':'false');
+    lab.textContent=back?'← Home':(window.T?T('La mia Storia'):'La mia Storia');
+    var t=pending&&document.getElementById(pending);pending=null;
+    if(pg&&t)t.scrollIntoView();else window.scrollTo(0,0);
   }
-  function fromHash(){set(location.hash==='#storia');}
   b.addEventListener('click',function(){
-    var on=!w.classList.contains('is-story');
-    set(on);
-    try{location.hash=on?'storia':'home';}catch(e){}
+    var back=w.classList.contains('is-story')||w.classList.contains('is-page');
+    try{location.hash=back?'home':'storia';}catch(e){}
   });
-  addEventListener('hashchange',fromHash);
-  fromHash();
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('.go a');
+    if(a)pending=a.getAttribute('data-item');
+  });
+  addEventListener('hashchange',view);
+  view();
 })();
 </script>
 <script>
@@ -405,6 +461,52 @@ details:not([open]) summary:hover::after,details:not([open]) summary:focus-visib
       spin(cells[k],180,Math.round(d*2.2),650);
     }
   },{passive:true});
+})();
+</script>
+<script>
+(function(){
+  var D={
+    'Competenze':'Skills','Grafica e modellazione 3D':'3D Graphics & Modelling','Modellazione 3D':'3D Modelling','Animazione':'Animation',
+    'Progettazione':'Prototyping','Strumenti':'Tools','Foto e descrizione in arrivo.':'Photos and description coming soon.','Sketching / Prototipazione':'Sketching / Prototyping','Post-produzione':'Post-production','Esperienza sul set':'On-set experience',
+    'La mia':'My','Storia':'Story','La mia Storia':'My Story','Formazione':'Education','Esperienze lavorative':'Work experience',
+    'Grafica e produzione audiovisiva':'Graphic Design & Audiovisual Production','Uso delle attrezzature per il videomaking':'Videomaking equipment operation',
+    'Regia e movimenti di camera':'Directing principles & camera movement','Rigging, animazione, illuminazione':'Rigging, animation, lighting',
+    'Modellazione 3D per prototipazione e stampa 3D':'3D modelling for prototyping and 3D printing',
+    'Rendering di spot commerciali per la pubblicità di prodotto, tra cui Keyland':'Rendered commercial spots for product advertising, including Keyland',
+    '11/2021 – oggi':'11/2021 – present',
+    'Ambienti virtuali da zero in Unreal Engine per livestreaming e virtual production':'Built virtual environments from scratch in Unreal Engine for livestreaming and virtual production',
+    'Calibrazione di sistemi di motion tracking (FreeD / LiveLink) con pipeline real-time':'Calibrated motion tracking systems (FreeD / LiveLink) with real-time pipeline integration',
+    'Composizione e post-produzione di elementi 3D su riprese live, con registi e troupe':'Composited and post-produced 3D elements into live footage, working with directors and crew',
+    'telefono':'phone',
+    'Porto con me anni di esperienza come grafico 3D. Ora il digitale inizia a starmi stretto: voglio portare i miei lavori anche nel mondo reale, trasformando le idee in prototipi concreti. Mi piace trovare soluzioni pratiche.':'I bring years of experience as a 3D artist. Now the digital world is starting to feel too confining: I want to take my work into the real world too, turning ideas into tangible prototypes. I like finding practical solutions.'
+  };
+  var b=document.getElementById('lg'),lang='it';
+  if(!b)return;
+  function walk(en){
+    var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;
+    while(n=w.nextNode()){
+      var p=n.parentNode&&n.parentNode.nodeName;
+      if(p==='SCRIPT'||p==='STYLE')continue;
+      var base=n._it!==undefined?n._it:n.nodeValue,v=base.trim();
+      if(!D.hasOwnProperty(v))continue;
+      if(en){n._it=base;n.nodeValue=base.replace(v,D[v]);}
+      else if(n._it!==undefined){n.nodeValue=n._it;delete n._it;}
+    }
+  }
+  function apply(l){
+    lang=l;var en=l==='en';
+    walk(en);
+    document.documentElement.lang=l;
+    b.setAttribute('data-lang',l);
+    var nv=document.querySelector('nav'),md=document.querySelector('meta[name=description]');
+    if(nv)nv.setAttribute('aria-label',en?'Contacts':'Contatti');
+    if(md)md.setAttribute('content',en?'Andrea Maniero, Design Technologist. Contacts and skills.':'Andrea Maniero, Design Technologist. Contatti e competenze.');
+    try{localStorage.setItem('lang',l);}catch(e){}
+  }
+  window.T=function(s){return lang==='en'&&D.hasOwnProperty(s)?D[s]:s;};
+  b.addEventListener('click',function(){apply(lang==='en'?'it':'en');});
+  var saved=null;try{saved=localStorage.getItem('lang');}catch(e){}
+  if(saved==='en')apply('en');
 })();
 </script>
 </body>
