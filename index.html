@@ -181,6 +181,13 @@ details:not([open]) summary:hover::after,details:not([open]) summary:focus-visib
 .desc:last-child{margin-bottom:22px}
 .cap{margin:16px 22px 0;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
 @media (min-width:820px){.wrap.is-page{grid-template-areas:"switch switch" "story story" "contacts contacts"}}
+.links a{display:grid;gap:2px;padding:16px 22px;color:inherit;text-decoration:none}
+.links a+a{border-top:1px dashed var(--ink)}
+.links b{font-weight:500;font-size:18px}
+.links b::after{content:"\2197";margin-left:8px;opacity:.6}
+.links span{font-size:12px;letter-spacing:.08em;overflow-wrap:anywhere}
+.links a:hover,.links a:focus-visible{background:var(--ink);color:var(--paper)}
+.links a:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
 #lg{gap:6px}
 #lg [data-l]{opacity:.45}
 #lg[data-lang="it"] [data-l="it"],#lg[data-lang="en"] [data-l="en"]{opacity:1;font-weight:700}
@@ -234,6 +241,7 @@ details:not([open]) summary:hover::after,details:not([open]) summary:focus-visib
       <ul class="sub">
         <li class="go"><a href="#progettazione" data-item="s-sketching">Sketching / Prototipazione</a></li>
         <li class="go"><a href="#progettazione" data-item="s-fdm-sla">FDM / SLA</a></li>
+        <li class="go"><a href="#vibecoding">VibeCoding</a></li>
       </ul>
     </details>
     <details>
@@ -321,6 +329,19 @@ details:not([open]) summary:hover::after,details:not([open]) summary:focus-visib
       <section class="blk" id="s-post-produzione"><h3>Post-produzione</h3><div class="shots" aria-hidden="true"><i></i><i></i><i></i></div><p class="desc">Foto e descrizione in arrivo.</p><p class="cap">Strumenti</p><ul class="sub"><li>DaVinci Resolve / Fusion</li><li>After Effects</li></ul></section>
       <section class="blk" id="s-set"><h3>Esperienza sul set</h3><div class="shots" aria-hidden="true"><i></i><i></i><i></i></div><p class="desc">Foto e descrizione in arrivo.</p></section>
       <section class="blk" id="s-lighting"><h3>Lighting &amp; Visual Control</h3><div class="shots" aria-hidden="true"><i></i><i></i><i></i></div><p class="desc">Foto e descrizione in arrivo.</p><p class="cap">Strumenti</p><ul class="sub"><li>FreeD / LiveLink</li><li>Unreal Engine</li></ul></section>
+    </div>
+  </section>
+
+  <section class="page" id="p-vibecoding" hidden aria-labelledby="t-vibecoding">
+    <h2 id="t-vibecoding">VibeCoding</h2>
+    <div class="blocks">
+      <section class="blk">
+        <h3>Link</h3>
+        <div class="links">
+          <a href="https://mrcoso.github.io/Grana/" target="_blank" rel="noopener"><b>Grana</b><span>mrcoso.github.io/Grana</span></a>
+          <a href="https://mrcoso.github.io/calcolatore/" target="_blank" rel="noopener"><b>Calcolatore</b><span>mrcoso.github.io/calcolatore</span></a>
+        </div>
+      </section>
     </div>
   </section>
 
